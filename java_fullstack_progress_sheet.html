@@ -1,0 +1,476 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.ps{padding:1rem 0;font-family:var(--font-sans)}
+.section{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:14px;overflow:hidden}
+.sec-head{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;user-select:none}
+.sec-head:hover{background:var(--color-background-secondary)}
+.sec-icon{font-size:18px;color:var(--color-text-secondary)}
+.sec-title{font-size:14px;font-weight:500;color:var(--color-text-primary);flex:1}
+.sec-pct{font-size:12px;color:var(--color-text-secondary);margin-right:6px}
+.sec-chev{font-size:15px;color:var(--color-text-tertiary);transition:transform .2s}
+.sec-chev.open{transform:rotate(180deg)}
+.sec-body{padding:12px 16px 14px;border-top:0.5px solid var(--color-border-tertiary)}
+.mini-bar{height:3px;background:var(--color-background-tertiary);border-radius:2px;margin:2px 0 12px}
+.mini-fill{height:100%;border-radius:2px;transition:width .3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.item{display:flex;align-items:flex-start;gap:7px;padding:7px 9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);cursor:pointer;transition:background .12s}
+.item:hover{background:var(--color-background-secondary)}
+.item.done{opacity:.55}
+.chk{width:16px;height:16px;border-radius:3px;border:1.5px solid var(--color-border-secondary);background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.chk i{display:none;font-size:10px;color:var(--color-text-success)}
+.item.done .chk{background:var(--color-background-success);border-color:var(--color-border-success)}
+.item.done .chk i{display:block}
+.item-text{font-size:12px;color:var(--color-text-primary);line-height:1.4}
+.item-sub{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;text-align:center}
+.stat-n{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.stat-l{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;margin-bottom:6px;font-weight:500}
+.badge-blue{background:#E6F1FB;color:#0C447C}
+.badge-green{background:#EAF3DE;color:#27500A}
+.badge-amber{background:#FAEEDA;color:#633806}
+.badge-purple{background:#EEEDFE;color:#3C3489}
+.badge-coral{background:#FAECE7;color:#712B13}
+.badge-teal{background:#E1F5EE;color:#085041}
+.badge-pink{background:#FBEAF0;color:#72243E}
+.badge-gray{background:#F1EFE8;color:#444441}
+.proj-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:9px 11px;margin-bottom:8px}
+.proj-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.proj-name{font-size:13px;font-weight:500;color:var(--color-text-primary);flex:1}
+.proj-status{font-size:11px;padding:2px 8px;border-radius:10px}
+.status-notstarted{background:#F1EFE8;color:#5F5E5A}
+.status-inprogress{background:#FAEEDA;color:#854F0B}
+.status-done{background:#EAF3DE;color:#3B6D11}
+.proj-bar-wrap{height:3px;background:var(--color-background-tertiary);border-radius:2px;margin:4px 0}
+.proj-bar{height:100%;border-radius:2px;transition:width .3s}
+.proj-meta{font-size:11px;color:var(--color-text-secondary)}
+.status-btn{font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:3px 8px;background:none;color:var(--color-text-secondary);cursor:pointer}
+.status-btn:hover{background:var(--color-background-secondary)}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px}
+.day-cell{aspect-ratio:1;border-radius:3px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--color-text-tertiary);transition:background .12s}
+.day-cell.studied{background:#EAF3DE;border-color:#97C459;color:#27500A}
+.day-cell:hover{opacity:.8}
+.day-labels{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.day-lbl{font-size:10px;color:var(--color-text-tertiary);text-align:center}
+.month-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px}
+.send-btn{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--color-text-info);border:0.5px solid var(--color-border-info);border-radius:var(--border-radius-md);padding:4px 10px;background:none;cursor:pointer;margin-top:8px}
+.send-btn:hover{background:var(--color-background-info)}
+.interview-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.interview-row:last-child{border-bottom:none}
+.int-topic{font-size:13px;color:var(--color-text-primary);flex:1}
+.int-score{font-size:12px;color:var(--color-text-secondary);min-width:34px;text-align:right}
+.stars{display:flex;gap:2px}
+.star{font-size:13px;color:var(--color-border-secondary);cursor:pointer}
+.star.on{color:#BA7517}
+</style>
+
+<div class="ps">
+<h2 class="sr-only">Java Full Stack professional progress sheet with trackers for skills, projects, daily study, and interview readiness</h2>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-n" id="s-topics">0%</div><div class="stat-l">Skills done</div></div>
+  <div class="stat"><div class="stat-n" id="s-proj">0/9</div><div class="stat-l">Projects</div></div>
+  <div class="stat"><div class="stat-n" id="s-days">0</div><div class="stat-l">Days studied</div></div>
+  <div class="stat"><div class="stat-n" id="s-int">0%</div><div class="stat-l">Interview ready</div></div>
+</div>
+
+<div class="section" id="sec-skills">
+<div class="sec-head" onclick="toggle('skills')">
+  <i class="ti ti-code sec-icon" aria-hidden="true"></i>
+  <span class="sec-title">Skill tracker</span>
+  <span class="sec-pct" id="pct-skills">0%</span>
+  <i class="ti ti-chevron-down sec-chev open" id="chev-skills"></i>
+</div>
+<div class="sec-body" id="body-skills">
+  <div id="skills-content"></div>
+</div>
+</div>
+
+<div class="section" id="sec-projects">
+<div class="sec-head" onclick="toggle('projects')">
+  <i class="ti ti-device-laptop sec-icon" aria-hidden="true"></i>
+  <span class="sec-title">Project tracker</span>
+  <span class="sec-pct" id="pct-projects">0/9</span>
+  <i class="ti ti-chevron-down sec-chev" id="chev-projects"></i>
+</div>
+<div class="sec-body" id="body-projects" style="display:none">
+  <div id="proj-content"></div>
+</div>
+</div>
+
+<div class="section" id="sec-daily">
+<div class="sec-head" onclick="toggle('daily')">
+  <i class="ti ti-calendar sec-icon" aria-hidden="true"></i>
+  <span class="sec-title">Daily study log (8 months)</span>
+  <span class="sec-pct" id="pct-daily">0 days</span>
+  <i class="ti ti-chevron-down sec-chev" id="chev-daily"></i>
+</div>
+<div class="sec-body" id="body-daily" style="display:none">
+  <div id="daily-content"></div>
+</div>
+</div>
+
+<div class="section" id="sec-interview">
+<div class="sec-head" onclick="toggle('interview')">
+  <i class="ti ti-messages sec-icon" aria-hidden="true"></i>
+  <span class="sec-title">Interview readiness</span>
+  <span class="sec-pct" id="pct-interview">0%</span>
+  <i class="ti ti-chevron-down sec-chev" id="chev-interview"></i>
+</div>
+<div class="sec-body" id="body-interview" style="display:none">
+  <div id="int-content"></div>
+</div>
+</div>
+
+<div class="section" id="sec-resume">
+<div class="sec-head" onclick="toggle('resume')">
+  <i class="ti ti-file-text sec-icon" aria-hidden="true"></i>
+  <span class="sec-title">Resume & profile checklist</span>
+  <span class="sec-pct" id="pct-resume">0%</span>
+  <i class="ti ti-chevron-down sec-chev" id="chev-resume"></i>
+</div>
+<div class="sec-body" id="body-resume" style="display:none">
+  <div id="resume-content"></div>
+</div>
+</div>
+
+</div>
+
+<script>
+const KEY = 'jfsp2';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+const skillGroups = [
+  { label:'Java core', badge:'badge-blue', items:[
+    {id:'sk1',t:'Java basics',s:'syntax, variables, operators'},
+    {id:'sk2',t:'OOP',s:'classes, inheritance, polymorphism'},
+    {id:'sk3',t:'Arrays & strings',s:'manipulation, algorithms'},
+    {id:'sk4',t:'Collections',s:'List, Map, Set, Queue'},
+    {id:'sk5',t:'Exception handling',s:'try/catch, custom exceptions'},
+    {id:'sk6',t:'File handling',s:'IO streams, NIO'},
+    {id:'sk7',t:'Multithreading',s:'Thread, ExecutorService, sync'},
+    {id:'sk8',t:'Java 8+ features',s:'lambdas, streams, Optional'},
+    {id:'sk9',t:'Generics',s:'type parameters, wildcards'},
+    {id:'sk10',t:'Design patterns',s:'Singleton, Factory, Builder'},
+  ]},
+  { label:'DSA', badge:'badge-purple', items:[
+    {id:'sk11',t:'Arrays & strings',s:'sliding window, two pointers'},
+    {id:'sk12',t:'Linked list',s:'singly, doubly, operations'},
+    {id:'sk13',t:'Stack & queue',s:'implementations, problems'},
+    {id:'sk14',t:'Trees',s:'BST, traversals, height'},
+    {id:'sk15',t:'Graphs',s:'BFS, DFS, shortest path'},
+    {id:'sk16',t:'Hashing',s:'HashMap internals, collision'},
+    {id:'sk17',t:'Recursion & DP',s:'memoization, tabulation'},
+    {id:'sk18',t:'Sorting & searching',s:'merge sort, binary search'},
+  ]},
+  { label:'Database', badge:'badge-amber', items:[
+    {id:'sk19',t:'SQL fundamentals',s:'SELECT, JOIN, GROUP BY'},
+    {id:'sk20',t:'MySQL',s:'DDL, DML, indexes'},
+    {id:'sk21',t:'Normalization',s:'1NF, 2NF, 3NF'},
+    {id:'sk22',t:'Stored procedures',s:'triggers, functions'},
+    {id:'sk23',t:'DB design',s:'ER diagram, schema design'},
+  ]},
+  { label:'Backend — Spring', badge:'badge-teal', items:[
+    {id:'sk24',t:'JDBC & Servlet',s:'connection, HTTP basics'},
+    {id:'sk25',t:'Maven / Gradle',s:'pom.xml, build lifecycle'},
+    {id:'sk26',t:'Spring Core',s:'IoC, DI, beans, context'},
+    {id:'sk27',t:'Spring Boot',s:'auto-config, starters'},
+    {id:'sk28',t:'Spring MVC',s:'controllers, DispatcherServlet'},
+    {id:'sk29',t:'Spring Data JPA',s:'repositories, JPQL'},
+    {id:'sk30',t:'Hibernate',s:'ORM, entity lifecycle'},
+    {id:'sk31',t:'Spring Security + JWT',s:'auth, roles, token'},
+    {id:'sk32',t:'REST API',s:'endpoints, validation, docs'},
+    {id:'sk33',t:'Microservices basics',s:'Eureka, API gateway'},
+  ]},
+  { label:'Frontend', badge:'badge-coral', items:[
+    {id:'sk34',t:'HTML & CSS',s:'flexbox, grid, responsive'},
+    {id:'sk35',t:'JavaScript ES6+',s:'async/await, fetch, DOM'},
+    {id:'sk36',t:'React fundamentals',s:'components, hooks, props'},
+    {id:'sk37',t:'React Router',s:'client routing, protected'},
+    {id:'sk38',t:'Redux Toolkit',s:'store, slices, thunk'},
+    {id:'sk39',t:'Axios & API calls',s:'error handling, interceptors'},
+    {id:'sk40',t:'Tailwind CSS',s:'utility classes, responsive'},
+  ]},
+  { label:'DevOps', badge:'badge-green', items:[
+    {id:'sk41',t:'Git & GitHub',s:'branches, PRs, workflows'},
+    {id:'sk42',t:'Linux basics',s:'commands, permissions'},
+    {id:'sk43',t:'Docker',s:'Dockerfile, compose, images'},
+    {id:'sk44',t:'CI/CD',s:'GitHub Actions, pipelines'},
+    {id:'sk45',t:'Cloud & deployment',s:'AWS, Render, Vercel'},
+  ]},
+];
+
+const projects = [
+  {id:'pr1', name:'Calculator', level:'Beginner', tech:'Java console', months:1},
+  {id:'pr2', name:'To-do app', level:'Beginner', tech:'HTML/CSS/JS', months:2},
+  {id:'pr3', name:'Student management system', level:'Beginner', tech:'Java + MySQL', months:2},
+  {id:'pr4', name:'Employee management system', level:'Intermediate', tech:'Spring Boot + MySQL', months:3},
+  {id:'pr5', name:'Library management system', level:'Intermediate', tech:'Spring Boot + React', months:4},
+  {id:'pr6', name:'Expense tracker', level:'Intermediate', tech:'Spring Boot + React + JWT', months:5},
+  {id:'pr7', name:'E-commerce website', level:'Advanced', tech:'Full stack + Docker', months:6},
+  {id:'pr8', name:'Banking application', level:'Advanced', tech:'Microservices + Spring Security', months:7},
+  {id:'pr9', name:'Capstone: LMS / Social app', level:'Capstone', tech:'React + Spring + MySQL + Docker', months:8},
+];
+
+const intTopics = [
+  {id:'it1', label:'Core Java (OOP, Collections, exceptions)'},
+  {id:'it2', label:'Java 8 (streams, lambdas, Optional)'},
+  {id:'it3', label:'Spring Boot (annotations, flow, context)'},
+  {id:'it4', label:'REST API design & best practices'},
+  {id:'it5', label:'Spring Security & JWT'},
+  {id:'it6', label:'SQL & database design'},
+  {id:'it7', label:'React & JavaScript (hooks, lifecycle)'},
+  {id:'it8', label:'DSA coding rounds (arrays, DP)'},
+  {id:'it9', label:'System design basics'},
+  {id:'it10', label:'HR & behavioural questions'},
+];
+
+const resumeItems = [
+  {id:'re1', t:'ATS-friendly resume created', s:'single column, standard fonts'},
+  {id:'re2', t:'Summary section written', s:'3-line Java Full Stack profile'},
+  {id:'re3', t:'Skills section updated', s:'Java, Spring Boot, React, MySQL, Docker'},
+  {id:'re4', t:'Month 2 projects added', s:'Calculator, To-do, Student system'},
+  {id:'re5', t:'Month 4 projects added', s:'Employee & Library systems'},
+  {id:'re6', t:'Month 6 projects added', s:'Expense tracker, E-commerce'},
+  {id:'re7', t:'Capstone project added', s:'with GitHub link & live demo URL'},
+  {id:'re8', t:'LinkedIn profile optimized', s:'headline, about, skills, banner'},
+  {id:'re9', t:'GitHub profile complete', s:'README, pinned repos, contribution graph'},
+  {id:'re10', t:'Weekly LinkedIn posts started', s:'share learnings & projects'},
+  {id:'re11', t:'Networking — 50+ connections', s:'devs, recruiters, alumni'},
+  {id:'re12', t:'Applied to 20+ jobs', s:'track on spreadsheet'},
+];
+
+const levelBadge = {Beginner:'badge-green', Intermediate:'badge-amber', Advanced:'badge-coral', Capstone:'badge-purple'};
+const projBarColor = {Beginner:'#639922', Intermediate:'#BA7517', Advanced:'#D85A30', Capstone:'#7F77DD'};
+const statusCycle = ['Not started','In progress','Done'];
+const statusClass = {'Not started':'status-notstarted','In progress':'status-inprogress','Done':'status-done'};
+
+function toggle(sec){
+  const body = document.getElementById('body-'+sec);
+  const chev = document.getElementById('chev-'+sec);
+  const open = body.style.display !== 'none';
+  body.style.display = open ? 'none' : 'block';
+  chev.classList.toggle('open', !open);
+}
+
+function toggleItem(id, sec){
+  state[id] = !state[id];
+  save();
+  const el = document.getElementById('item-'+id);
+  if(el) el.classList.toggle('done', state[id]);
+  refreshStats();
+}
+
+function setStars(id, val){
+  state['stars_'+id] = val;
+  save();
+  renderStars(id, val);
+  refreshStats();
+}
+
+function renderStars(id, val){
+  const wrap = document.getElementById('stars-'+id);
+  if(!wrap) return;
+  wrap.innerHTML = '';
+  for(let i=1;i<=5;i++){
+    const s = document.createElement('span');
+    s.className = 'star' + (i<=val ? ' on' : '');
+    s.textContent = '★';
+    s.onclick = (e=>{const v=i; return ()=>setStars(id,v);})(i);
+    wrap.appendChild(s);
+  }
+}
+
+function cycleStatus(id){
+  const cur = state['pstatus_'+id] || 'Not started';
+  const idx = statusCycle.indexOf(cur);
+  const next = statusCycle[(idx+1)%3];
+  state['pstatus_'+id] = next;
+  save();
+  const badge = document.getElementById('pbadge-'+id);
+  const btn = document.getElementById('pbtn-'+id);
+  const bar = document.getElementById('pbar-'+id);
+  if(badge){ badge.className='proj-status '+statusClass[next]; badge.textContent=next; }
+  if(btn) btn.textContent = next==='Done'?'Reset':'Next stage';
+  if(bar){ bar.style.width = next==='Not started'?'0%':next==='In progress'?'50%':'100%'; }
+  refreshStats();
+}
+
+function toggleDay(id){
+  state[id] = !state[id];
+  save();
+  const el = document.getElementById(id);
+  if(el) el.classList.toggle('studied', state[id]);
+  refreshStats();
+}
+
+function refreshStats(){
+  const allSkills = skillGroups.flatMap(g=>g.items.map(i=>i.id));
+  const doneSk = allSkills.filter(id=>state[id]).length;
+  document.getElementById('s-topics').textContent = Math.round(doneSk/allSkills.length*100)+'%';
+  document.getElementById('pct-skills').textContent = Math.round(doneSk/allSkills.length*100)+'%';
+
+  const doneProj = projects.filter(p=>(state['pstatus_'+p.id]||'Not started')==='Done').length;
+  document.getElementById('s-proj').textContent = doneProj+'/'+projects.length;
+  document.getElementById('pct-projects').textContent = doneProj+'/'+projects.length;
+
+  const totalDays = 240;
+  let studiedDays = 0;
+  for(let i=0;i<totalDays;i++){ if(state['day'+i]) studiedDays++; }
+  document.getElementById('s-days').textContent = studiedDays;
+  document.getElementById('pct-daily').textContent = studiedDays+' days';
+
+  const intScores = intTopics.map(t=>state['stars_'+t.id]||0);
+  const maxInt = intTopics.length*5;
+  const sumInt = intScores.reduce((a,b)=>a+b,0);
+  const intPct = Math.round(sumInt/maxInt*100);
+  document.getElementById('s-int').textContent = intPct+'%';
+  document.getElementById('pct-interview').textContent = intPct+'%';
+
+  const resumeDone = resumeItems.filter(r=>state[r.id]).length;
+  document.getElementById('pct-resume').textContent = Math.round(resumeDone/resumeItems.length*100)+'%';
+}
+
+function buildSkills(){
+  const cont = document.getElementById('skills-content');
+  skillGroups.forEach(g=>{
+    const label = document.createElement('div');
+    label.innerHTML = '<span class="badge '+g.badge+'">'+g.label+'</span>';
+    cont.appendChild(label);
+    const grid = document.createElement('div');
+    grid.className = 'grid2';
+    g.items.forEach(item=>{
+      const d = document.createElement('div');
+      d.className = 'item'+(state[item.id]?' done':'');
+      d.id = 'item-'+item.id;
+      d.onclick = ()=>toggleItem(item.id,'skills');
+      d.innerHTML = '<div class="chk"><i class="ti ti-check"></i></div><div><div class="item-text">'+item.t+'</div><div class="item-sub">'+item.s+'</div></div>';
+      grid.appendChild(d);
+    });
+    cont.appendChild(grid);
+    const gap = document.createElement('div');
+    gap.style.height='10px';
+    cont.appendChild(gap);
+  });
+}
+
+function buildProjects(){
+  const cont = document.getElementById('proj-content');
+  projects.forEach(p=>{
+    const status = state['pstatus_'+p.id]||'Not started';
+    const barW = status==='Not started'?'0%':status==='In progress'?'50%':'100%';
+    const card = document.createElement('div');
+    card.className = 'proj-card';
+    card.innerHTML = `
+      <div class="proj-row">
+        <span class="badge ${levelBadge[p.level]}">${p.level}</span>
+        <span class="proj-name">${p.name}</span>
+        <span class="proj-status ${statusClass[status]}" id="pbadge-${p.id}">${status}</span>
+      </div>
+      <div class="proj-bar-wrap"><div class="proj-bar" id="pbar-${p.id}" style="width:${barW};background:${projBarColor[p.level]}"></div></div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span class="proj-meta">${p.tech} · Month ${p.months}</span>
+        <button class="status-btn" id="pbtn-${p.id}" onclick="cycleStatus('${p.id}')">${status==='Done'?'Reset':'Next stage'}</button>
+      </div>`;
+    cont.appendChild(card);
+  });
+  const btn = document.createElement('button');
+  btn.className = 'send-btn';
+  btn.textContent = 'Get project help ↗';
+  btn.onclick = ()=>sendPrompt('Help me plan my next Java full stack project');
+  cont.appendChild(btn);
+}
+
+function buildDaily(){
+  const cont = document.getElementById('daily-content');
+  const months = ['Month 1','Month 2','Month 3','Month 4','Month 5','Month 6','Month 7','Month 8'];
+  const monthDays = [30,30,30,30,30,30,30,30];
+  let globalDay = 0;
+  months.forEach((mname, mi)=>{
+    const ml = document.createElement('div');
+    ml.className = 'month-label';
+    ml.textContent = mname + ' — ' + ['Java Core','DSA + Core','Database + Backend','Spring Boot','Frontend','Full Stack','Projects + DevOps','Interview prep + Capstone'][mi];
+    cont.appendChild(ml);
+    const lblRow = document.createElement('div');
+    lblRow.className = 'day-labels';
+    ['M','T','W','T','F','S','S'].forEach(d=>{
+      const s = document.createElement('div');
+      s.className='day-lbl'; s.textContent=d;
+      lblRow.appendChild(s);
+    });
+    cont.appendChild(lblRow);
+    const grid = document.createElement('div');
+    grid.className = 'week-grid';
+    for(let d=0;d<monthDays[mi];d++){
+      const dayId = 'day'+globalDay;
+      const cell = document.createElement('div');
+      cell.className = 'day-cell'+(state[dayId]?' studied':'');
+      cell.id = dayId;
+      cell.textContent = d+1;
+      cell.title = 'Day '+(globalDay+1);
+      cell.onclick = (id=>()=>toggleDay(id))(dayId);
+      grid.appendChild(cell);
+      globalDay++;
+    }
+    cont.appendChild(grid);
+    const gap = document.createElement('div');
+    gap.style.height='10px';
+    cont.appendChild(gap);
+  });
+}
+
+function buildInterview(){
+  const cont = document.getElementById('int-content');
+  intTopics.forEach(t=>{
+    const row = document.createElement('div');
+    row.className='interview-row';
+    const val = state['stars_'+t.id]||0;
+    row.innerHTML = '<span class="int-topic">'+t.label+'</span><div class="stars" id="stars-'+t.id+'"></div><span class="int-score" id="iscore-'+t.id+'">'+val+'/5</span>';
+    cont.appendChild(row);
+    renderStars(t.id, val);
+  });
+  const btn = document.createElement('button');
+  btn.className='send-btn';
+  btn.style.marginTop='10px';
+  btn.textContent='Practice interview questions ↗';
+  btn.onclick=()=>sendPrompt('Give me 10 Java Full Stack interview questions with answers');
+  cont.appendChild(btn);
+}
+
+function buildResume(){
+  const cont = document.getElementById('resume-content');
+  const grid = document.createElement('div');
+  grid.className='grid2';
+  resumeItems.forEach(r=>{
+    const d = document.createElement('div');
+    d.className='item'+(state[r.id]?' done':'');
+    d.id='item-'+r.id;
+    d.onclick=()=>{ state[r.id]=!state[r.id]; save(); d.classList.toggle('done',state[r.id]); refreshStats(); };
+    d.innerHTML='<div class="chk"><i class="ti ti-check"></i></div><div><div class="item-text">'+r.t+'</div><div class="item-sub">'+r.s+'</div></div>';
+    grid.appendChild(d);
+  });
+  cont.appendChild(grid);
+  const btn = document.createElement('button');
+  btn.className='send-btn';
+  btn.textContent='Get resume tips ↗';
+  btn.onclick=()=>sendPrompt('Give me an ATS-friendly Java Full Stack developer resume template');
+  cont.appendChild(btn);
+}
+
+buildSkills();
+buildProjects();
+buildDaily();
+buildInterview();
+buildResume();
+refreshStats();
+
+document.querySelectorAll('.stars').forEach(w=>{
+  const id = w.id.replace('stars-','');
+  renderStars(id, state['stars_'+id]||0);
+});
+</script>
